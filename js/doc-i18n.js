@@ -201,3 +201,68 @@ export function sectionLabel(id, lang, englishTitle) {
 export function unitWord(unitId, lang, englishLabel) {
   return lang === "zh" ? (UNIT_ZH[unitId] || englishLabel) : englishLabel;
 }
+
+export const INVOICE_TEXT = {
+  en: {
+    title: "Invoice",
+    invoiceNo: "Invoice number",
+    invoiceDate: "Invoice date",
+    dueDate: "Due date",
+    quoteRef: "Quotation",
+    inCharge: "In charge",
+    customer: "Customer",
+    email: "Email",
+    address: "Address",
+    project: "Project / site",
+    description: "Description",
+    percent: "%",
+    amount: "Amount (S$)",
+    contractSum: "Contract sum",
+    previously: "Previously invoiced",
+    thisInvoice: "This invoice",
+    balance: "Balance remaining",
+    noTax: "No Tax",
+    howToPay: "How to pay",
+    against: (n) => `This invoice is issued against quotation ${n}.`,
+    dueIn14: "This invoice is due within 14 days of the invoice date.",
+    stageOf: (n, total) => `Stage ${n} of ${total}`,
+    sigCompany: "For Momo Interior — Authorised Signature",
+    name: "Name:",
+    sigDate: "Date:",
+    uenNo: "UEN. NO",
+    pageNote: "Page numbers are added on the saved PDF"
+  },
+  zh: {
+    title: "发票",
+    invoiceNo: "发票编号",
+    invoiceDate: "发票日期",
+    dueDate: "到期日",
+    quoteRef: "报价单",
+    inCharge: "负责人",
+    customer: "致",
+    email: "电邮",
+    address: "地址",
+    project: "工程地点",
+    description: "项目描述",
+    percent: "%",
+    amount: "金额 (S$)",
+    contractSum: "合同总额",
+    previously: "此前已开票",
+    thisInvoice: "本期发票",
+    balance: "尚余余额",
+    noTax: "不含税",
+    howToPay: "付款方式",
+    against: (n) => `本发票根据报价单 ${n} 开具。`,
+    dueIn14: "本发票须在发票日期起 14 天内付清。",
+    stageOf: (n, total) => `第 ${n} 期，共 ${total} 期`,
+    sigCompany: "代表 MOMO INTERIOR — 授权签名",
+    name: "姓名：",
+    sigDate: "日期：",
+    uenNo: "UEN 编号",
+    pageNote: "存成 PDF 时会自动加上页码"
+  }
+};
+
+export function invoiceText(lang) {
+  return INVOICE_TEXT[lang] || INVOICE_TEXT.en;
+}

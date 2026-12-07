@@ -8,10 +8,12 @@ import {
   PAYMENT_TERM_TEXT_ZH,
   docText,
   formatDateZh,
+  invoiceText,
   roomLabel,
   sectionLabel,
   unitWord
 } from "./doc-i18n.js";
+import { buildInvoiceModel } from "./invoices.js";
 
 function logoSrc(settings) {
   const raw = settings?.logoDataUrl || "";
@@ -255,6 +257,105 @@ export function documentHtml(quote, byId, settings, lang = "en") {
               <div class="sign-field">${esc(T.name)}</div>
               <div class="sign-field">${esc(T.sigDate)}</div>
             </div>
+            <div class="sign-col">
+              <div class="sign-space"></div>
+              <div class="sign-line"></div>
+              <div class="sign-label">${esc(T.sigCompany)}</div>
+              <div class="sign-field">${esc(T.name)} ${esc(settings.inCharge || "Simon Bong")}</div>
+              <div class="sign-field">${esc(T.sigDate)}</div>
+            </div>
+          </section>
+        </td></tr>
+      </tbody>
+    </table>
+  </article>`;
+}
+
+export function invoiceHtml(quote, byId, settings, lang = "en", stageIndex = 0, invoiceDate) {
+  const zh = lang === "zh";
+  const T = invoiceText(lang);
+  const fmtDate = (iso) => (zh ? formatDateZh(iso) : formatDate(iso));
+  const model = buildInvoiceModel(quote, byId, lang, stageIndex, invoiceDate);
+  if (!model) return `<article class="doc"><p>${zh ? "没有这一期发票。" : "That invoice stage was not found."}</p></article>`;
+
+  const clientAddress = quote.clientAddress?.trim() || "";
+  const project = quote.projectAddress?.trim() || "";
+  const showProject = project && project.toLowerCase() !== clientAddress.toLowerCase();
+  const address = clientAddress || project;
+  const bankText = zh ? (settings.bankTextZh ?? DEFAULT_BANK_ZH) : settings.bankText;
+  const addressBlock = [
+    `<div><b>${esc(T.customer)}</b><br>${esc(quote.clientName?.trim() || "—")}</div>`,
+    quote.clientEmail?.trim() ? `<div><b>${esc(T.email)}</b><br>${esc(quote.clientEmail.trim())}</div>` : "",
+    `<div><b>${esc(T.address)}</b><br>${blocks(address || "—")}</div>`,
+    showProject ? `<div><b>${esc(T.project)}</b><br>${blocks(project)}</div>` : ""
+  ].filter(Boolean).join("");
+
+  return `<article class="doc xero invoice-doc${zh ? " doc-zh" : ""}" lang="${zh ? "zh-Hans" : "en"}">
+    <table class="sheet">
+      <thead>
+        <tr><td>
+          <div class="run-head">
+            <img src="${esc(logoSrc(settings))}" alt="Momo Interior">
+            <div>
+              <strong>MOMO INTERIOR</strong>
+              <div>${esc(oneLine(settings.letterhead))}</div>
+              <div>UEN ${esc(settings.uen || "53416306L")}</div>
+            </div>
+          </div>
+        </td></tr>
+      </thead>
+      <tfoot>
+        <tr><td>
+          <div class="run-foot">
+            <div>MOMO INTERIOR · ${esc(oneLine(settings.letterhead))}</div>
+            <div>${esc(settings.eoeText || "E.&O.E.")} · ${esc(T.uenNo)}: ${esc(settings.uen || "53416306L")} <span class="screen-only">· ${esc(T.pageNote)}</span></div>
+          </div>
+        </td></tr>
+      </tfoot>
+      <tbody>
+        <tr><td>
+          <h1 class="doc-title">${esc(T.title)}</h1>
+          <div class="meta">
+            <div class="meta-left">${addressBlock}</div>
+            <div class="meta-right">
+              <div><b>${esc(T.invoiceNo)}</b><br>${esc(model.invoiceNumber)}</div>
+              <div><b>${esc(T.invoiceDate)}</b><br>${esc(fmtDate(model.invoiceDate) || "—")}</div>
+              <div><b>${esc(T.dueDate)}</b><br>${esc(fmtDate(model.dueDate) || "—")}</div>
+              <div><b>${esc(T.quoteRef)}</b><br>${esc(quote.quoteNumber || "—")}</div>
+              <div><b>${esc(T.inCharge)}</b><br>${esc(settings.inCharge || "Simon Bong")}</div>
+            </div>
+          </div>
+          <p class="lead">${esc(T.against(quote.quoteNumber || "—"))}</p>
+          <p class="lead">${esc(T.stageOf(model.stageNo, model.stageCount))}. ${esc(T.dueIn14)}</p>
+          <div class="xwrap">
+          <table class="xtable">
+            <colgroup>
+              <col class="c-desc"><col class="c-qty"><col class="c-amt">
+            </colgroup>
+            <thead>
+              <tr><th>${esc(T.description)}</th><th class="n">${esc(T.percent)}</th><th class="n">${esc(T.amount)}</th></tr>
+            </thead>
+            <tbody>
+              <tr class="work">
+                <td class="desc">${esc(model.stage.text)}</td>
+                <td class="n">${esc(String(model.stage.percent))}</td>
+                <td class="n">${moneyPlain(model.thisAmount)}</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="totals">
+            <div class="tot"><span>${esc(T.contractSum)}</span><span>${moneyPlain(model.contractSum)}</span></div>
+            <div class="tot"><span>${esc(T.previously)}</span><span>${moneyPlain(model.previously)}</span></div>
+            <div class="tot"><span>${esc(T.thisInvoice)}</span><span>${moneyPlain(model.thisAmount)}</span></div>
+            <div class="tot"><span>${esc(T.noTax)}</span><span>—</span></div>
+            <div class="tot final"><span>${esc(T.balance)}</span><span>${moneyPlain(model.remaining)}</span></div>
+          </div>
+          <section class="terms-block">
+            <div class="keep"><h3>${esc(T.howToPay)}</h3>
+            <p>${blocks(bankText)}</p></div>
+          </section>
+          <section class="sign-block">
             <div class="sign-col">
               <div class="sign-space"></div>
               <div class="sign-line"></div>

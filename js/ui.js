@@ -10,11 +10,76 @@ import {
   sectionTitle,
   wallLimitMm
 } from "./calc.js";
-import { documentHtml } from "./doc.js";
+import { documentHtml, invoiceHtml } from "./doc.js";
 import { UNITS, esc, formatDate, money, tradeLabel, unitLabel } from "./format.js";
 import { t } from "./i18n.js";
 import { materialsScreen } from "./materials-ui.js";
-import { DEFAULT_BANK_ZH, DEFAULT_INTRO_ZH, DEFAULT_TERMS_ZH, DEFAULT_VALIDITY_ZH, effectiveDocLang } from "./doc-i18n.js";
+import { DEFAULT_BANK_ZH, DEFAULT_INTRO_ZH, DEFAULT_TERMS_ZH, DEFAULT_VALIDITY_ZH, effectiveDocLang, formatDateZh } from "./doc-i18n.js";
+import { invoiceNumber, invoiceStages, stageRecord } from "./invoices.js";
+import { QUOTE_STATUSES, currentStatusDate, statusLabel, statusMeta, migrateQuoteRecords } from "./quote-status.js";
+
+
+function fmtStatusDate(iso, lang) {
+  return lang === "zh" ? formatDateZh(iso) : formatDate(iso);
+}
+
+function statusTag(quote, lang) {
+  migrateQuoteRecords(quote);
+  const meta = statusMeta(quote.status);
+  return `<span class="status-tag status-${esc(meta.tone)}">${esc(statusLabel(quote.status, lang))}</span>`;
+}
+
+function statusPicker(quote, lang) {
+  migrateQuoteRecords(quote);
+  const date = currentStatusDate(quote);
+  const dateText = fmtStatusDate(date, lang);
+  const chips = QUOTE_STATUSES.map((row) => {
+    const on = quote.status === row.id;
+    const label = lang === "zh" ? row.zh : row.en;
+    return `<button type="button" class="chip ${on ? "on" : ""}" data-action="set-status" data-status="${esc(row.id)}" aria-pressed="${on}">${esc(label)}</button>`;
+  }).join("");
+  const since = dateText
+    ? `<span class="fine">${esc(lang === "zh" ? `自 ${dateText}` : `Since ${dateText}`)}</span>`
+    : "";
+  return `<div class="status-picker">
+    <div class="status-now">${statusTag(quote, lang)}${since}</div>
+    <div class="chips status-chips">${chips}</div>
+  </div>`;
+}
+
+function stageInvoiceSection(state, quote) {
+  const lang = state.lang || "en";
+  const zh = lang === "zh";
+  const tl = (en, cn) => (zh ? cn : en);
+  const totals = quoteTotals(quote, state.byId);
+  const stages = invoiceStages(quote, totals.payableTotal, lang);
+  const rows = stages.map((stage) => {
+    const rec = stageRecord(quote, stage.index);
+    const st = rec.paidAt
+      ? tl(`Paid ${fmtStatusDate(rec.paidAt, lang)}`, `已付款 ${fmtStatusDate(rec.paidAt, lang)}`)
+      : rec.invoicedAt
+        ? tl(`Invoiced ${fmtStatusDate(rec.invoicedAt, lang)}`, `已开票 ${fmtStatusDate(rec.invoicedAt, lang)}`)
+        : tl("Not invoiced yet", "尚未开票");
+    return `<article class="stage-inv">
+      <div>
+        <strong>${esc(invoiceNumber(quote.quoteNumber, stage.index))}</strong>
+        <div>${esc(stage.text)}</div>
+        <div>${esc(String(stage.percent))}% · ${money(stage.amount)}</div>
+        <p class="fine">${esc(st)}</p>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn small primary" data-action="open-invoice" data-stage="${stage.index}">${esc(tl("Preview invoice", "预览发票"))}</button>
+        <button type="button" class="btn small" data-action="mark-stage-invoiced" data-stage="${stage.index}">${esc(tl("Mark invoiced", "标为已开票"))}</button>
+        <button type="button" class="btn small" data-action="mark-stage-paid" data-stage="${stage.index}">${esc(tl("Mark paid", "标为已付款"))}</button>
+      </div>
+    </article>`;
+  }).join("");
+  return `<section class="card" id="stage-invoices">
+    <h2>${esc(tl("Stage invoices", "分期发票"))}</h2>
+    <p class="fine">${esc(tl("Contract sum", "合同总额"))} ${money(totals.payableTotal)}. ${esc(tl("Each invoice uses the Geylang East letterhead, no tax, and is due 14 days from the invoice date.", "每张发票使用芽笼东信头，不含税，自发票日期起 14 天内到期。"))}</p>
+    ${rows}
+  </section>`;
+}
 
 function field(label, control) {
   return `<label class="field"><span>${label}</span>${control}</label>`;
@@ -63,11 +128,12 @@ function quotesScreen(state) {
     const confirming = state.confirmDeleteId === quote.id;
     return `<article class="card quote-card">
       <button type="button" class="quote-open" data-action="open-quote" data-id="${esc(quote.id)}">
-        <span class="quote-no">${esc(quote.quoteNumber)}</span>
+        <span class="quote-no">${esc(quote.quoteNumber)} ${statusTag(quote, state.lang)}</span>
         <strong>${esc(name)}</strong>
         <span>${esc(title)} · ${esc(formatDate(quote.jobDate) || "No date")}</span>
         <span class="quote-total">${money(totals.total)} ${warn}</span>
       </button>
+      ${statusPicker(quote, state.lang)}
       <div class="row-actions">
         <button type="button" class="btn small" data-action="open-quote" data-id="${esc(quote.id)}">Open</button>
         <button type="button" class="btn small" data-action="duplicate-quote" data-id="${esc(quote.id)}">Copy</button>
@@ -210,6 +276,7 @@ function builderScreen(state) {
   const savedList = `<datalist id="saved-items-list">${(state.library || []).map((entry) => `<option value="${esc(entry.description)}">${esc(entry.rate ? `S$${entry.rate} / ${unitLabel(entry.unit)}` : unitLabel(entry.unit))}</option>`).join("")}</datalist>`;
   return `${savedList}${noteBox(state)}${state.tipDismissed ? "" : `<div class="banner"><strong>Yellow warnings are unpaid on purpose.</strong> A line with no rate is left out of the total until you type one. <button type="button" class="btn small" data-action="dismiss-tip">Got it</button></div>`}
     ${phoneBox(state)}
+    <section class="card">${statusPicker(quote, state.lang)}</section>
     <div class="banner" id="unpriced-banner" ${totals.unpricedCount ? "" : "hidden"}>
       <strong>${totals.unpricedCount} ${totals.unpricedCount === 1 ? "line has" : "lines have"} no rate yet.</strong>
       They are not in the total. Set a rate before you send this quote.
@@ -261,6 +328,7 @@ function builderScreen(state) {
       <div class="pay-list">${payButtons}</div>
       ${payBody}
     </section>
+    ${stageInvoiceSection(state, quote)}
     ${docLangToggle(state)}
     <button type="button" class="btn primary block" data-action="open-preview">Preview and save PDF</button>`;
 }
@@ -546,6 +614,22 @@ function previewScreen(state) {
     <div class="preview-wrap" id="quote-preview">${documentHtml(quote, state.byId, state.settings, effectiveDocLang(state))}</div>`;
 }
 
+function invoicePreviewScreen(state) {
+  const quote = state.quotes.find((entry) => entry.id === state.quoteId);
+  if (!quote) return `<p>Open a quote first.</p>`;
+  const lang = effectiveDocLang(state);
+  const zh = lang === "zh";
+  const stage = Number(state.invoiceStage);
+  return `${phoneBox(state)}
+    <div class="row-actions">
+      <button type="button" class="btn" data-action="nav" data-route="builder">Back to quote</button>
+      <button type="button" class="btn primary" data-action="save-pdf">Save PDF</button>
+    </div>
+    ${docLangToggle(state)}
+    <p class="fine">${zh ? "在 iPhone 或 iPad 上，点「Save PDF」，再点分享，然后储存到文件或打印。" : "On iPhone or iPad, tap Save PDF, then the share icon, then Save to Files or Print."}</p>
+    <div class="preview-wrap" id="invoice-preview">${invoiceHtml(quote, state.byId, state.settings, lang, stage)}</div>`;
+}
+
 function totalBar(state) {
   if (state.route !== "builder") return "";
   const quote = state.quotes.find((entry) => entry.id === state.quoteId);
@@ -566,6 +650,7 @@ export function view(state) {
     rates: "Rates",
     settings: "Settings",
     preview: "PDF preview",
+    invoice: state.lang === "zh" ? "发票" : "Invoice",
     materials: state.lang === "zh" ? "材料" : "Materials"
   };
   let body = "";
@@ -577,9 +662,10 @@ export function view(state) {
   else if (state.route === "rates") body = ratesScreen(state);
   else if (state.route === "settings") body = settingsScreen(state);
   else if (state.route === "preview") body = previewScreen(state);
+  else if (state.route === "invoice") body = invoicePreviewScreen(state);
   else if (state.route === "materials") body = state.materialJob ? materialsScreen(state) : `<section class="card empty"><h2>Material list did not load</h2><p>Keep materials.json in the same folder as this page, then refresh. Quotes still work.</p></section>`;
   const tab = (route, label) => {
-    const on = state.route === route || (route === "builder" && (state.route === "pick" || state.route === "preview"));
+    const on = state.route === route || (route === "builder" && (state.route === "pick" || state.route === "preview" || state.route === "invoice"));
     return `<button type="button" data-action="nav" data-route="${route}" class="${on ? "on" : ""}">${label}</button>`;
   };
   return `<div class="app ${state.route === "builder" ? "has-total" : ""}">

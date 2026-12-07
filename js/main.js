@@ -10,7 +10,7 @@ import {
   quoteTotals,
   refreshAutoFields
 } from "./calc.js";
-import { documentHtml } from "./doc.js";
+import { documentHtml, invoiceHtml } from "./doc.js";
 import { esc as escHtml, money, phoneHits, toNum } from "./format.js";
 import {
   buildDefaultSettings,
@@ -63,6 +63,8 @@ import {
   saveUnits
 } from "./store.js";
 import { applyListFilters, view } from "./ui.js";
+import { markStageInvoiced, markStagePaid } from "./invoices.js";
+import { blankStatusFields, migrateQuoteRecords, setQuoteStatus } from "./quote-status.js";
 
 const state = {
   route: "materials",
@@ -95,7 +97,8 @@ const state = {
   docLang: null,
   library: [],
   libNote: "",
-  confirmDeleteSavedId: null
+  confirmDeleteSavedId: null,
+  invoiceStage: 0
 };
 
 function currentQuote() {
@@ -120,6 +123,7 @@ function hashFor() {
   if (state.route === "materials") return "#/materials";
   if (state.route === "pick" && state.quoteId) return `#/quote/${state.quoteId}/pick`;
   if (state.route === "preview" && state.quoteId) return `#/quote/${state.quoteId}/preview`;
+  if (state.route === "invoice" && state.quoteId) return `#/quote/${state.quoteId}/invoice/${state.invoiceStage}`;
   if (state.route === "builder" && state.quoteId) return `#/quote/${state.quoteId}`;
   return "#/quotes";
 }
@@ -133,7 +137,13 @@ function readHash() {
   else if (head === "materials") state.route = "materials";
   else if (head === "quote" && id && state.quotes.some((quote) => quote.id === id)) {
     state.quoteId = id;
-    state.route = tail === "preview" ? "preview" : tail === "pick" ? "pick" : "builder";
+    if (tail === "preview") state.route = "preview";
+    else if (tail === "pick") state.route = "pick";
+    else if (tail === "invoice") {
+      state.route = "invoice";
+      const stage = Number(parts[3]);
+      state.invoiceStage = Number.isInteger(stage) && stage >= 0 ? stage : 0;
+    } else state.route = "builder";
   } else {
     state.route = "materials";
   }
@@ -545,8 +555,14 @@ function fillPrint() {
     root.innerHTML = `<article class="doc"><p>This quote was not printed because a phone number was found in ${hits.join(", ")}. Take it out and try again.</p></article>`;
     return;
   }
+  const lang = effectiveDocLang(state);
+  if (state.route === "invoice") {
+    document.title = `Invoice ${quote.quoteNumber}-${Number(state.invoiceStage) + 1} - Momo Interior`;
+    root.innerHTML = invoiceHtml(quote, state.byId, state.settings, lang, Number(state.invoiceStage));
+    return;
+  }
   document.title = `Quotation ${quote.quoteNumber} - Momo Interior`;
-  root.innerHTML = documentHtml(quote, state.byId, state.settings, effectiveDocLang(state));
+  root.innerHTML = documentHtml(quote, state.byId, state.settings, lang);
 }
 
 async function readJsonFile(file) {
@@ -602,6 +618,7 @@ async function handleFile(input) {
       let added = 0;
       for (const quote of incoming) {
         if (!quote || !quote.id || state.quotes.some((row) => row.id === quote.id)) continue;
+        migrateQuoteRecords(quote);
         state.quotes.unshift(quote);
         added += 1;
       }
@@ -719,6 +736,7 @@ function onClick(event) {
     saveSettings(state.settings);
     copy.createdAt = Date.now();
     copy.updatedAt = Date.now();
+    Object.assign(copy, blankStatusFields());
     copy.lines.forEach((line) => {
       line.id = crypto.randomUUID();
     });
@@ -752,6 +770,30 @@ function onClick(event) {
   }
   if (action === "open-preview") {
     go("preview");
+    return;
+  }
+  if (action === "set-status" && quote) {
+    setQuoteStatus(quote, button.dataset.status);
+    persistQuote();
+    render({ keepScroll: true });
+    return;
+  }
+  if (action === "open-invoice" && quote) {
+    const stage = Number(button.dataset.stage);
+    state.invoiceStage = Number.isInteger(stage) && stage >= 0 ? stage : 0;
+    go("invoice");
+    return;
+  }
+  if (action === "mark-stage-invoiced" && quote) {
+    markStageInvoiced(quote, Number(button.dataset.stage));
+    persistQuote();
+    render({ keepScroll: true });
+    return;
+  }
+  if (action === "mark-stage-paid" && quote) {
+    markStagePaid(quote, Number(button.dataset.stage));
+    persistQuote();
+    render({ keepScroll: true });
     return;
   }
   if (action === "save-item" && quote) {

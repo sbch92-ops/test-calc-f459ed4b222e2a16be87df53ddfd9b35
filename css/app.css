@@ -358,6 +358,33 @@ textarea { min-height: 76px; resize: vertical; }
 .saved-edit summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 .doc-lang { align-items: center; margin: 8px 0 12px; }
 
+.status-tag {
+  display: inline-block;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 3px 8px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.status-tag.status-draft { background: #ece8e1; color: #5e574c; }
+.status-tag.status-sent { background: #e4eef8; color: #1d4e89; }
+.status-tag.status-accepted { background: #e7f6ee; color: #1c6b42; }
+.status-tag.status-declined { background: #fde8e4; color: #8d2b2b; }
+.status-tag.status-invoiced { background: #ece6f6; color: #4a2d7a; }
+.status-picker { margin: 8px 0 10px; }
+.status-now { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.status-chips { margin: 0; }
+.stage-inv {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 4px;
+}
+.stage-inv:first-of-type { border-top: 0; padding-top: 0; }
+.invoice-doc .xtable .c-desc { width: auto; }
+
 
 /* iPad Safari: no double-tap zoom, inputs stay at 16px so Safari does not zoom. */
 html { touch-action: manipulation; }
@@ -375,6 +402,5 @@ input, select, textarea { font-size: 16px; }
   padding: 6px 10px;
   padding-top: max(6px, env(safe-area-inset-top));
 }
-
 .tabbar button[data-route="materials"] { font-weight: 650; }
 .tabbar button[data-route="materials"].on { font-weight: 800; }

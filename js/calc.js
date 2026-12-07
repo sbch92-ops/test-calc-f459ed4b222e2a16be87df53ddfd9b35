@@ -1,4 +1,5 @@
 import { mapUnit, money, round2, toNum, todaySGT, unitLabel } from "./format.js";
+import { blankStatusFields } from "./quote-status.js";
 
 export const SECTIONS = [
   ["A", "Demolition Work"],
@@ -391,7 +392,8 @@ export function blankQuote(settings = {}) {
       ]
     },
     createdAt: Date.now(),
-    updatedAt: Date.now()
+    updatedAt: Date.now(),
+    ...blankStatusFields()
   };
 }
 

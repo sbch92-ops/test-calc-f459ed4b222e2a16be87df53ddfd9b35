@@ -1,5 +1,6 @@
 import { todaySGT } from "./format.js";
 import { PAYMENT_TERM_TEXT, RETIRED_PRESET_90, RETIRED_PRESET_90_TEXT, RETIRED_PRESET_90_TEXT_ZH } from "./calc.js";
+import { migrateQuoteRecords } from "./quote-status.js";
 import { PAYMENT_TERM_TEXT_ZH } from "./doc-i18n.js";
 import { DEFAULT_TERMS_EN_LIST, OLD_TERMS_EN_V1, OLD_TERMS_ZH_V1 } from "./terms-default.js";
 
@@ -113,6 +114,7 @@ export function loadQuotes() {
       if (pay.termsTextZh == null || String(pay.termsTextZh).trim() === RETIRED_PRESET_90_TEXT_ZH) pay.termsTextZh = PAYMENT_TERM_TEXT_ZH.p10_30_30_20_10;
       changed = true;
     }
+    if (migrateQuoteRecords(quote)) changed = true;
   }
   if (changed) writeJson(QUOTES, quotes);
   return quotes;
