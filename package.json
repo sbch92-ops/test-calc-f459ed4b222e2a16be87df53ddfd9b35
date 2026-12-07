@@ -1,0 +1,6 @@
+{
+  "name": "momo-interior-quotes",
+  "private": true,
+  "type": "module",
+  "description": "Momo Interior quote calculator. Static site, no server."
+}

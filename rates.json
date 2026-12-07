@@ -1,0 +1,2366 @@
+{
+  "meta": {
+    "title": "Momo Interior Quote Calculator — rate card",
+    "currency": "SGD",
+    "locale": "en-SG",
+    "timezone": "Asia/Singapore (SGT, UTC+8)",
+    "prepared_on": "2026-12-05",
+    "prepared_for": "Grok Build cloud agent — do not invent rates; items with status placeholder must be left blank or flagged until Simon confirms",
+    "rule": "Never invent rates. status=rated has a sourced rate or range; status=conflict has more than one sourced figure that do not agree; status=placeholder has no sourced rate. Historical job lumps may be stored as alternatives or as notes, not as default unit rates, unless the source itself stated a unit rate.",
+    "sources_searched": [
+      "Quote Estimator transcript, 3 Oct 2026 only (no later rate messages)",
+      "Project Desk transcript, Sep–Oct 2026 (job management only; no unit rates)",
+      "Momo Interior Account Manager transcript and invoice workbook, 1 Dec 2026",
+      "Formal Momo quotations SB/O/HJH0629 Q6–Q10 (Aug–Nov 2024) and the related WhatsApp export in /workspace/changi-dispute",
+      "/home/box/agent-data/workflows (empty — no skill rate files)"
+    ],
+    "not_used_as_rates": [
+      "Test invoice SB20261214 lumps (hacking wall $800, laying tiles $5,000, door frames $560) — placeholder test data",
+      "Derived $/ft from dividing the Changi solid-wall lump by 143.5 ft — not stated by Simon as a rate",
+      "Marble-supplier talk of $8.5/psf paid to Momo — a supplier settlement, not a Momo selling rate"
+    ],
+    "updated_on": "2026-12-05",
+    "decisions_from_simon": [
+      "Letterhead for quotes is the Dec 2026 Geylang East address: 1014 Geylang East Ave 3 #06-210, Geylang East Industrial Estate, Singapore 389729. Do not offer 159 Still Road or 6 Jalan Ampas as choices.",
+      "All quotes are No Tax. GST stays available as a switch but is off unless Simon turns it on.",
+      "Default payment terms are invoice due within 14 days. The 30/30/20/15/5 and 50/25/20/5 schedules remain optional presets.",
+      "Tiling labour is priced per tile size. Seed only the sizes Simon priced on 7 Oct 2024: 600×600 $4/psf, 600×1200 (1200×600) $5/psf, 900×900 $5.50/psf. Mosaic, 300×300, 300×600, 800×800 / large format, and custom size stay blank.",
+      "Wall hacking depends on wall type, for walls up to 2700 mm high: partition wall $20 per foot run, brick wall $40 per foot run. Above 2700 mm, a custom rate is required. This resolves the 3 Oct 2026 full-height wall conflict."
+    ],
+    "addresses_not_used_on_quotes": {
+      "note": "Simon confirmed the Geylang East letterhead in December 2026. These are kept as history only and are not defaults.",
+      "registered_office_invoice_footer_2026": [
+        "159 Still Road, Singapore 423994"
+      ],
+      "obsolete_quote_footer_2024": [
+        "6 Jalan Ampas, The Viridian, Singapore 329507"
+      ]
+    },
+    "catalog_counts": {
+      "line_items": 72,
+      "note": "Tiling labour is one line with a size list, instead of four separate lines. Wall hacking is one line with a wall-type list. Placeholder sizes are not separate line items."
+    }
+  },
+  "company": {
+    "name": "Momo Interior",
+    "legal_payee_name": "MOMO INTERIOR",
+    "uen": "53416306L",
+    "in_charge_name": "Simon Bong",
+    "letterhead_address_current_invoice_2026": [
+      "1014 Geylang East Ave 3 #06-210",
+      "Geylang East Industrial Estate",
+      "Singapore 389729"
+    ],
+    "phone": null,
+    "phone_rule": "Do not print any phone or WhatsApp number on the quote PDF or in the app chrome.",
+    "bank": {
+      "cheque_instruction": "All cheques should be crossed and made payable to MOMO INTERIOR",
+      "uob_current_account": "",
+      "paynow_uen": "53416306L",
+      "quote_payment_note": "Payment only to be made via bank transfer to UEN 53416306L. Momo Interior will not be responsible if payment is in cash or made to others."
+    },
+    "logo_files": [
+      "/workspace/momo-invoices/logo.png",
+      "/workspace/momo-invoices/momo_logo.png"
+    ],
+    "branding": "Black and white. Logo at the top, as on the Dec 2026 invoice template. No colour fills on the PDF.",
+    "letterhead_for_quotes": [
+      "1014 Geylang East Ave 3 #06-210",
+      "Geylang East Industrial Estate",
+      "Singapore 389729"
+    ],
+    "letterhead_confirmed": "Simon, December 2026. Geylang East. This is the only default address."
+  },
+  "totals": {
+    "line_amount": "quantity × unit rate (or the lot price if the unit is lot/set/package/bathroom)",
+    "subtotal": "Sum of priced line amounts. Inclusive (}) lines and F.O.C. / KIV / placeholder lines add $0.",
+    "discount": {
+      "id_rebate_percent": 3.4,
+      "id_rebate_status": "historical — confirm before using as default",
+      "id_rebate_note": "Formal 2024 quotes printed TOTAL AMOUNT, then REBATE (3.4%), then FINAL TOTAL AMOUNT. One Q8 revision used 3.9%. The rebate was labelled ‘with rebate to ID’ on the file names. Do not auto-apply until Simon answers.",
+      "other_discounts": "None found as a general trade discount. 45-degree cutting is F.O.C. Grout below 3mm has no extra."
+    },
+    "tax": {
+      "invoice_2026": "Each filled row shows Tax = ‘No Tax’. TOTAL SGD = Subtotal. No GST line.",
+      "quote_2024_tile_supply": "One material line was written ‘$4.36/psf after GST’ — job-specific, not a GST policy.",
+      "calculator_default_until_confirmed": "No Tax",
+      "confirmed_by_simon": "All quotes are No Tax. The GST switch exists but defaults to off."
+    },
+    "payment_schedules": {
+      "full_demolition_and_tiling_Q6_2024-08-13": [
+        {
+          "percent": 30,
+          "trigger": "Upon commencement of demolition work"
+        },
+        {
+          "percent": 30,
+          "trigger": "Upon commencement of tiling work"
+        },
+        {
+          "percent": 20,
+          "trigger": "Upon 50% of tiling work"
+        },
+        {
+          "percent": 15,
+          "trigger": "Upon 90% tiling work done"
+        },
+        {
+          "percent": 5,
+          "trigger": "Upon completion of all work and before next sub-contracted works come in"
+        }
+      ],
+      "masonry_tiling_only_Q7_to_Q10_2024": [
+        {
+          "percent": 50,
+          "trigger": "Upon ordering of material and commencement of wall construction"
+        },
+        {
+          "percent": 25,
+          "trigger": "Upon commencement of tiling work"
+        },
+        {
+          "percent": 20,
+          "trigger": "Upon 70% of tiling work"
+        },
+        {
+          "percent": 5,
+          "trigger": "Upon completion of all work and before next sub-contracted works come in"
+        }
+      ],
+      "invoice_2026": {
+        "due_days_after_invoice_date": 14,
+        "progress_split": null,
+        "note": "Used on the invoice template, not on the 2024 quotation form."
+      },
+      "default_until_confirmed": "invoice_due_within_14_days",
+      "confirmed_by_simon": "Default is payment due within 14 days of the invoice date, with no progress split. Other schedules are optional presets."
+    },
+    "validity_days": 30,
+    "other_terms": [
+      "This is a quotation, not a contract. It becomes binding only when signed by the client and the deposit is paid.",
+      "This quotation is valid for 30 days from the date of issue.",
+      "Quantities are estimated. The final amount will be based on actual site measurement, and any change will be notified to the client in writing before the work proceeds.",
+      "Additional or altered works will be charged as a Variation Order, at a price agreed in writing (WhatsApp or email accepted) before the work starts.",
+      "Once work on an item has started, changes to that item will be charged as a Variation Order.",
+      "Work commences only after the deposit is received and this quotation is signed on every page (and company-stamped if the client is a company).",
+      "Momo Interior may suspend work if any payment is overdue, and the completion date will be extended accordingly.",
+      "Touch-up or defect requests must be made in writing within 7 days of handover of the relevant works.",
+      "Materials supplied remain the property of Momo Interior until full payment is received. Overdue amounts may be recovered together with reasonable collection costs.",
+      "Custom-made or special-order items must be paid in full before ordering and are non-refundable once ordered.",
+      "All items quoted will be treated as the main contract sum. Any item not quoted will be treated as a variation order and will be charged accordingly.",
+      "Does not include submissions to relevant parties, public liability insurance, or PE/QP endorsement unless stated.",
+      "HDB/MCST renovation permits to be obtained by the client unless stated.",
+      "Does not guarantee that dismantled items can be reused, resold or reinstalled.",
+      "The client shall remove or cover belongings in the work area. Momo Interior will take reasonable care but is not liable for items left unprotected.",
+      "Does not include disposal of loose furniture unless stated.",
+      "Does not include touch-up or patch-back work unless a patching line is quoted.",
+      "12-month workmanship warranty from handover. Excludes client-supplied materials, natural shade variation in tiles and stone, hairline cracks from structural movement, and misuse.",
+      "The completion date will be extended for delays outside Momo Interior's control, such as weather, supplier delays, building management rules or lack of site access.",
+      "If the client cancels after acceptance, the deposit is forfeited, and work done and materials ordered will be charged.",
+      "Governed by the laws of Singapore."
+    ],
+    "markup": {
+      "default_percent": null,
+      "status": "placeholder",
+      "note": "No general markup percentage was found."
+    },
+    "minimum_charges": {
+      "default": null,
+      "status": "placeholder",
+      "note": "No general minimum charge was found."
+    }
+  },
+  "quote_pdf_layout": {
+    "primary_source": "Formal Momo quotation form used on SB/O/HJH0629 Q6–Q10 (Aug–Nov 2024). This is the quotation layout already in use. The Dec 2026 invoice is a related but different document (INVOICE + payment advice, quantity × unit price table, No Tax, 14-day due date).",
+    "page": "A4 portrait, multiple pages as needed.",
+    "do_not_print": [
+      "phone numbers",
+      "WhatsApp numbers"
+    ],
+    "header": [
+      "Black-and-white Momo Interior logo at the top (from the 2026 invoice branding).",
+      "Company name: Momo Interior.",
+      "Letterhead address: use the confirmed current address (see questions). Until confirmed, prefer the Dec 2026 invoice letterhead and do not use the 2024 Jalan Ampas footer without approval.",
+      "Left block: Customer, Email, Address (job / billing). Do not add a pre-filled Contact No. field that exposes Simon’s number; a blank customer contact field is optional.",
+      "Right block: Quotation Number, In Charge: Simon Bong, Date."
+    ],
+    "intro": [
+      "RE: Quotation for [job title, e.g. Walk-Up Apartment / HDB tiling].",
+      "Thank-you line: Thank you for your interest in a quotation from MOMO Interior. Kindly look through the quotation prepared according to your requirements.",
+      "This quotation is valid for 30 days and subjected to onsite conditions and measurements. Any request for additional and/or alteration works would be charged as per accordingly."
+    ],
+    "body_table": {
+      "columns": [
+        "No.",
+        "DESCRIPTION OF WORK",
+        "$"
+      ],
+      "section_letters": "A, B, C… with titles such as Demolition Work; Material Supplies; Masonry Works (Labour, Excluding Tiles and Material); Partition Works.",
+      "subheads": "Group by work type or by room (e.g. Common Foyer / Living / Kitchen; Master Bedroom / Master Bathroom).",
+      "line_style": "Labour-first wording: ‘Supply labour and tools to…’ or, for 2026 hacking lists, ‘Labour to dismantle/hack…’. Show quantity and unit in the description or in a quantity column if added.",
+      "inclusive_marker": "On Simon’s 2026 hacking sheets, } means the line is included in the next priced item. On 2024 formal quotes, print ‘Inclusive in A1’ (or the parent item). F.O.C. and KIV are allowed."
+    },
+    "totals_block": [
+      "TOTAL AMOUNT",
+      "REBATE (x%) if Simon applies one",
+      "FINAL TOTAL AMOUNT"
+    ],
+    "footer_every_page": [
+      "MOMO INTERIOR and the confirmed address (no telephone line).",
+      "Page X of Y.",
+      "E.&O.E.",
+      "UEN. NO: 53416306L",
+      "Customer’s signature line."
+    ],
+    "last_page": [
+      "Payment terms (the schedule Simon chooses).",
+      "Payment only via bank transfer to UEN 53416306L; cash-to-others disclaimer.",
+      "Client to note (the standard clauses listed under totals.other_terms)."
+    ],
+    "invoice_template_for_reference_only": {
+      "file": "/workspace/momo-invoices/Momo_Interior_Invoice_Template.xlsx",
+      "preview": "/workspace/momo-invoices/renders/example-1.png",
+      "title": "INVOICE, not QUOTATION",
+      "table": "Description | Quantity | Unit Price | Tax (No Tax) | Amount SGD",
+      "totals": "Subtotal, then TOTAL SGD (= subtotal)",
+      "due": "Invoice date + 14 days",
+      "numbering": "SB + year + serial, e.g. SB20261113",
+      "page_2": "PAYMENT ADVICE with customer, invoice number, amount due, due date, project/site, amount enclosed blank for the client"
+    }
+  },
+  "app_rules": [
+    "Build a web app Simon can use to assemble a quotation, edit quantities, override rates, and export a PDF.",
+    "Load this rates.json. Do not hard-code invented prices.",
+    "Items with status placeholder must not receive a made-up default rate. Show PLACEHOLDER and exclude them from the total until a rate is entered.",
+    "Items with status conflict must show the alternative rates and require Simon to pick one (or type a custom rate) before they are included in the total.",
+    "Allow custom lines.",
+    "Show labour-only vs material clearly. Tiling labour rates do not include tiles.",
+    "Support inclusive child lines that do not add to the total.",
+    "Currency S$, two decimal places.",
+    "No phone number anywhere in the UI default content or the PDF."
+  ],
+  "line_items": [
+    {
+      "id": "hack-door-only",
+      "category": "hacking",
+      "name": "Labour to dismantle existing door only",
+      "name_zh": "拆除现有房门（仅门扇）人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:48 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon: item 1 is 4 door-only sets at $40 = $160. Restated later the same night on a 10-line scope (2 bath doors at $40 = $80)."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-door-and-frame",
+      "category": "hacking",
+      "name": "Labour to dismantle existing door and door frame (internal / bath)",
+      "name_zh": "拆除现有房门及门框（室内／浴室）人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Standard internal or bathroom door + frame. Main entrance may be higher — see hack-main-door-and-frame.",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:49 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon: door alone $40; door + frame $80 for one set (bath/WC 1). Used again later that night for internal and bath door-and-frame sets."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-main-door-and-frame",
+      "category": "hacking",
+      "name": "Labour to dismantle main entrance door and door frame",
+      "name_zh": "拆除大门及门框人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon’s priced review list: main door and frame $180."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-main-gate",
+      "category": "hacking",
+      "name": "Labour to dismantle main gate at entrance",
+      "name_zh": "拆除入口大铁闸人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon’s priced review list: main gate $80. Applied again later that night to another gate line."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "hack-sliding-door",
+      "category": "hacking",
+      "name": "Labour to dismantle sliding glass door (kitchen / balcony)",
+      "name_zh": "拆除玻璃趟门（厨房／阳台）人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Sliding glass door 2 sets $200, i.e. $100 per set. Later the same night a kitchen sliding door was also priced at $100."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "hack-window-bifold",
+      "category": "hacking",
+      "name": "Labour to dismantle existing window and bifold door at service yard",
+      "name_zh": "拆除现有窗户及折叠门（工作阳台）人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline example item 3: dismantle window and bifold at service yard, 1 set, $100."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "hack-mirror",
+      "category": "hacking",
+      "name": "Labour to dismantle existing mirror (living / dining)",
+      "name_zh": "拆除现有镜子（客厅／饭厅）人工",
+      "unit": "lot",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline example item 6: living/dining mirror $40–80. Reused later that night."
+        }
+      ],
+      "currency": "SGD",
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-wardrobe",
+      "category": "hacking",
+      "name": "Labour to dismantle wardrobe or shelving",
+      "name_zh": "拆除衣柜或层架人工",
+      "unit": "sqft",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Three inconsistent methods from the same evening. Prefer asking Simon which rule to use.",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:27 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline $480 for 3 lots; later $200–250/lot; still later $25/sqft."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "hack-kitchen-cabinet",
+      "category": "hacking",
+      "name": "Labour to dismantle kitchen cabinet (sink and hood area)",
+      "name_zh": "拆除厨柜（水槽及抽油烟机位置）人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:27 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Inclusive mark explained by Simon; later two priced treatments."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "hack-l-shape-cabinet",
+      "category": "hacking",
+      "name": "Labour to dismantle existing L-shape full-height cabinet (living / dining)",
+      "name_zh": "拆除现有 L 型整高柜（客厅／饭厅）人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline example item 4: $375 for 1 lot."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-tv-feature-wall",
+      "category": "hacking",
+      "name": "Labour to dismantle existing TV feature wall and console (living / dining)",
+      "name_zh": "拆除现有电视背景墙及矮柜（客厅／饭厅）人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline example item 5: $180 for 1 lot."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "hack-sanitary-fittings",
+      "category": "hacking",
+      "name": "Labour to dismantle bathroom sanitary fittings and accessories",
+      "name_zh": "拆除浴室洁具及配件人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:27 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Inclusive on the first sheet; $200 both baths; then $80/lot."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "hack-vanity-mirror-cabinet",
+      "category": "hacking",
+      "name": "Labour to dismantle vanity and mirror cabinet",
+      "name_zh": "拆除洗手台及镜柜人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:27 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline 2 sets $200; later 2 sets at $100 = $200."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-false-ceiling",
+      "category": "hacking",
+      "name": "Labour to dismantle existing false ceiling",
+      "name_zh": "拆除现有假天花人工",
+      "unit": "sqft",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:27 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Lump $450 vs about $1/sqft."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "hack-blinds",
+      "category": "hacking",
+      "name": "Labour to dismantle blinds",
+      "name_zh": "拆除百叶帘人工",
+      "unit": "set",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:27 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Whole unit, 5 sets at $10 = $50."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "hack-cornice",
+      "category": "hacking",
+      "name": "Labour to dismantle cornice",
+      "name_zh": "拆除角线人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Cornice 2 lots $120, i.e. $60 per lot."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "hack-column",
+      "category": "hacking",
+      "name": "Labour to hack balcony / isolated column",
+      "name_zh": "凿除阳台／独立柱人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Balcony column $80."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "hack-full-height-wall",
+      "category": "hacking",
+      "name": "Labour to hack existing full-height wall",
+      "name_zh": "凿除现有整高墙人工",
+      "unit": "linear_ft",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "L7ft $140 vs later walls at about $40/ft."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "history_alternatives": [],
+      "wall_max_height_mm": 2700,
+      "wall_types": [
+        {
+          "id": "partition",
+          "label": "Partition wall",
+          "rate": null,
+          "unit": "linear_ft",
+          "max_height_mm": 2700,
+          "status": "placeholder",
+          "notes": ""
+        },
+        {
+          "id": "brick",
+          "label": "Brick wall",
+          "rate": null,
+          "unit": "linear_ft",
+          "max_height_mm": 2700,
+          "status": "placeholder",
+          "notes": ""
+        }
+      ],
+      "history_note": "Two implied per-foot rates on the same evening. Wall height in the first example was ‘full ht’; 2024 formal quotes often assume up to 11 ft. Do not auto-pick a default."
+    },
+    {
+      "id": "hack-thin-wall",
+      "category": "hacking",
+      "name": "Labour to hack existing thin (L100mm) full-height wall",
+      "name_zh": "凿除现有薄墙（厚 100mm、整高）人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline example item 16: $80."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-floor-tiles-skirting",
+      "category": "hacking",
+      "name": "Labour to hack existing floor tiles and skirting (dry areas)",
+      "name_zh": "凿除现有地砖及踢脚线（干区）人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Lot prices only; no psf."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "hack-parquet-and-cement",
+      "category": "hacking",
+      "name": "Labour to hack existing parquet with skirting and cement base",
+      "name_zh": "凿除现有拼花木地板、踢脚线及水泥底层人工",
+      "unit": "sqft",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon: $400 if tiles, $720 if parquet and cement; later ~$4.50/sqft."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "hack-wet-area-tiles-package",
+      "category": "hacking",
+      "name": "Labour to hack kitchen plus both bathrooms floor and wall tiles (package)",
+      "name_zh": "凿除厨房及两间浴室地砖和墙砖（整套）人工",
+      "unit": "package",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "inclusive_of": [
+        "Kitchen floor tiles and yard floor tiles",
+        "Mortar base at kitchen (spelled ‘motar’ on the example sheet)",
+        "Floor and wall tiles at both baths"
+      ],
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:19 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon typed item 20 as }2100 and later confirmed } means inclusive; package reused on the next job."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-wood-skirting",
+      "category": "hacking",
+      "name": "Labour to dismantle existing wood skirting",
+      "name_zh": "拆除现有木踢脚线人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Baseline example item 21: $240."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-shower-screen",
+      "category": "hacking",
+      "name": "Labour to dismantle shower screen",
+      "name_zh": "拆除淋浴屏人工",
+      "unit": "set",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Appeared on scopes (sometimes marked inclusive in a ceiling or other priced line). No standalone rate.",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:33 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Item present; inclusive or unpriced."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-box-up",
+      "category": "hacking",
+      "name": "Labour to dismantle box-up",
+      "name_zh": "拆除包封（box-up）人工",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Present on the first example (2 lots at baths, marked inclusive in the kitchen wall hack) and later scopes. No standalone rate.",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:33 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Inclusive or unpriced."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-wallpaper",
+      "category": "hacking",
+      "name": "Labour to dismantle wallpaper (living / dining)",
+      "name_zh": "拆除壁纸（客厅／饭厅）人工",
+      "unit": "set",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Appeared as 3 sets on a 22-line unpriced scope. No rate given.",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:27–22:33 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Scope only."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-island-cabinet",
+      "category": "hacking",
+      "name": "Labour to dismantle island cabinet",
+      "name_zh": "拆除中岛柜人工",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "L9ft island cabinet at dining appeared on a scope. No rate given.",
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 22:27–22:33 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Scope only."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-bathtub-sink-support",
+      "category": "hacking",
+      "name": "Labour to demolish bathtub and kitchen concrete sink support",
+      "name_zh": "凿除浴缸及厨房水槽混凝土支撑人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 item A3: $480."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "hack-whole-house-carpentry",
+      "category": "hacking",
+      "name": "Labour to dismantle existing carpentry work in whole house",
+      "name_zh": "拆除全屋现有木工人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Historical job lump for a walk-up apartment, not a unit rate. Prefer hack-wardrobe / hack-kitchen-cabinet for new quotes unless Simon confirms a whole-house lump.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 item A4: $3,720."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "disposal-debris",
+      "category": "disposal",
+      "name": "Labour to clear debris after hacking and work done",
+      "name_zh": "凿除及完工后清理废料人工",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "sources": [
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41–22:27 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Inclusive / free, 2 or 3 clearances, lift-accessible conditions."
+        },
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Charged $1,680."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "haulage-lift-level",
+      "category": "disposal",
+      "name": "Haulage for material and tiles (lift level only)",
+      "name_zh": "材料及瓷砖搬运（仅限电梯到达楼层）",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "",
+      "alternatives": [],
+      "add_ons": [],
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 A13 $1,200."
+        },
+        {
+          "agent_or_file": "Quote Estimator (d5cf2a3c-94f5-43a1-aca9-13d7cc4e2872)",
+          "when": "2026-10-03 21:41 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Inclusive if lift accessible."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "inclusive_of": []
+    },
+    {
+      "id": "haulage-no-lift-surcharge",
+      "category": "disposal",
+      "name": "Additional haulage from ground floor to 2nd floor (no-lift / walk-up)",
+      "name_zh": "额外搬运：由地面搬至二楼（无电梯／步行楼梯）",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Add-on on top of lift-level haulage on the 2024 walk-up job. Remarks said the quotation is for lift level only unless stated otherwise.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Line under A13: additional labour ground floor to 2nd floor $2,100."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "protection-corrugated-paper",
+      "category": "disposal",
+      "name": "Lay corrugated-paper protection for tiled flooring after work, with homeowner inspection",
+      "name_zh": "完工后铺设波纹纸保护已铺砖地面，并由屋主验收",
+      "unit": "lot",
+      "rate": null,
+      "status": "placeholder",
+      "labour_or_material": "labour_and_material",
+      "notes": "Quoted F.O.C. on Q6.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 item A14: F.O.C."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "tile-labour",
+      "category": "tiling",
+      "name": "Tiling labour only (price depends on tile size)",
+      "name_zh": "仅铺砖人工（价格视瓷砖尺寸而定）",
+      "unit": "sqft",
+      "rate": null,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": [],
+      "sizes": [
+        {
+          "id": "mosaic",
+          "label": "Mosaic",
+          "rate": null,
+          "status": "placeholder",
+          "source_note": "No sourced rate. Leave blank until Simon sets one."
+        },
+        {
+          "id": "300x300",
+          "label": "300×300",
+          "rate": null,
+          "status": "placeholder",
+          "source_note": "No sourced rate. Leave blank until Simon sets one."
+        },
+        {
+          "id": "300x600",
+          "label": "300×600",
+          "rate": null,
+          "status": "placeholder",
+          "source_note": "Quotes said a different size may change the labour price. 300×600 was only billed as room lumps. Not seeded."
+        },
+        {
+          "id": "600x600",
+          "label": "600×600",
+          "rate": 4,
+          "status": "rated",
+          "source_note": "Simon, 7 Oct 2024 19:36 SGT: 600×600 $4/psf. Labour only."
+        },
+        {
+          "id": "600x1200",
+          "label": "600×1200",
+          "rate": 5,
+          "status": "rated",
+          "source_note": "Simon, 7 Oct 2024 19:36 SGT: 1200×600 $5/psf. Same tile, shown here as 600×1200."
+        },
+        {
+          "id": "800x800",
+          "label": "800×800 / large format",
+          "rate": null,
+          "status": "placeholder",
+          "source_note": "No sourced rate. Do not copy the 900×900 price of $5.50 onto this size."
+        },
+        {
+          "id": "900x900",
+          "label": "900×900",
+          "rate": 5.5,
+          "status": "rated",
+          "source_note": "Simon, 7 Oct 2024 19:36 SGT: 900×900 $5.50/psf. This is not the 800×800 / large-format rate."
+        },
+        {
+          "id": "custom",
+          "label": "Custom size",
+          "rate": null,
+          "status": "placeholder",
+          "source_note": "Type the size on the quote and set a rate. No general rate was found."
+        }
+      ],
+      "notes": "Labour only, homogeneous / ceramic. Pick the tile size on the quote — each size has its own psf rate. Seeded from 7 Oct 2024 only where Simon named that size: 600×600 $4, 600×1200 $5, 900×900 $5.50. Other sizes are blank on purpose. 45-degree cutting is included F.O.C. (no refund if it is not needed). No extra when the grout gap is below 3 mm. Dry lay, cabinet bases and shampoo niches are not included. Tiles themselves are not included.",
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-10-07 19:36 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon (MOMO): ‘Homogeneous / Ceramic tiles, Labour only yah — 600x600 $4/psf’."
+        },
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-10-07 19:36 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon: 1200x600 $5/psf."
+        },
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-10-07 19:36 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon: 900x900 $5.5/psf."
+        },
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "300x600 balcony, kitchen and studio bath lines are lumps only."
+        },
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-10-07 19:36 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Only 600x600, 1200x600 and 900x900 were priced."
+        }
+      ]
+    },
+    {
+      "id": "tile-mitre-45",
+      "category": "tiling",
+      "name": "Tiles cutting 45-degree joint (mitre)",
+      "name_zh": "瓷砖 45 度斜切拼角",
+      "unit": "lot",
+      "rate": 0,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Included in tiling labour as F.O.C. work. No refund if not needed. Advise on site after seeing the tiles whether a 45-degree joint is possible.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Masonry remarks, repeated on later revisions through Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "tile-grout-gap-over-3mm",
+      "category": "tiling",
+      "name": "Extra for tile grouting gap above 3mm",
+      "name_zh": "瓷砖填缝宽度超过 3mm 的额外费用",
+      "unit": "sqft",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Remarks say a different grout gap may differ in cost, and no extra is added if grout is below 3mm. The extra amount above 3mm was never stated.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Remark on masonry/tiling pages."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "tile-dry-lay",
+      "category": "tiling",
+      "name": "Dry lay for design inspection",
+      "name_zh": "预铺（供设计检查）",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Explicitly not included in quoted tiling. No rate given.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Remark: above cost does not include dry lay for design inspection."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "grout-redo-bathroom-floor",
+      "category": "tiling",
+      "name": "Redo new grouting for bathroom floor",
+      "name_zh": "重做浴室地面填缝",
+      "unit": "bathroom",
+      "rate": 150,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Momo Interior Account Manager (df792a76-2884-4e1c-82c0-06a4d1c08800) / Momo Interior invoice template and example SB20261113, filed 1 Dec 2026 (box: /workspace/momo-invoices/Momo_Interior_Invoice_Template.xlsx)",
+          "when": "2026-11-21 invoice, recorded 2026-12-01",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Example invoice SB20261113: qty 2 × $150 = $300."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "grout-redo-kitchen-floor",
+      "category": "tiling",
+      "name": "Redo new grouting for kitchen floor",
+      "name_zh": "重做厨房地面填缝",
+      "unit": "lot",
+      "rate": 200,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Momo Interior Account Manager (df792a76-2884-4e1c-82c0-06a4d1c08800) / Momo Interior invoice template and example SB20261113, filed 1 Dec 2026 (box: /workspace/momo-invoices/Momo_Interior_Invoice_Template.xlsx)",
+          "when": "2026-11-21 invoice, recorded 2026-12-01",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "SB20261113: qty 1 × $200 = $200."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "material-epoxy-grout-s11",
+      "category": "tiling",
+      "name": "Material: epoxy grout and S11 (2 kg)",
+      "name_zh": "材料：环氧填缝剂及 S11（2 公斤）",
+      "unit": "lot",
+      "rate": 68,
+      "status": "rated",
+      "labour_or_material": "material",
+      "notes": "As billed on one 2026 invoice for a grouting job. Not a general tile-supply rate.",
+      "sources": [
+        {
+          "agent_or_file": "Momo Interior Account Manager (df792a76-2884-4e1c-82c0-06a4d1c08800) / Momo Interior invoice template and example SB20261113, filed 1 Dec 2026 (box: /workspace/momo-invoices/Momo_Interior_Invoice_Template.xlsx)",
+          "when": "2026-11-21 invoice, recorded 2026-12-01",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "SB20261113: $68."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "tile-supply",
+      "category": "tiling",
+      "name": "Tiles supply (client or Momo supply)",
+      "name_zh": "瓷砖供应（客户或 Momo 供应）",
+      "unit": "sqft",
+      "status": "placeholder",
+      "labour_or_material": "material",
+      "notes": "PLACEHOLDER as a general rate. Q6 had a job-specific ‘Tiles Supplies ($4.36/psf after GST), up to 8.5ft height on wall’ at $11,859.20. Later the Changi clients bought Hafary tiles as a pass-through. Do not treat $4.36/psf as the standard tile price.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 B2 job-specific supply line."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "screed-smooth",
+      "category": "screeding",
+      "name": "Cement screed, smooth finish (labour)",
+      "name_zh": "水泥批沙，光滑饰面（人工）",
+      "unit": "sqft",
+      "rate": 2.8,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Simon, 7 Oct 2024: ‘If just cement screed smooth $2.8/psf’. He also described a typical build-up: screed 50mm, tiles 10–12mm, remaining 8–10mm tile fix; for microcement, screed 60–65mm including smooth surface.",
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-10-07 19:36 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Labour rate $2.8/psf. Build-up notes earlier the same afternoon at 16:18 SGT."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "level-up-floor",
+      "category": "screeding",
+      "name": "Labour to level up floor (area raise, not smooth-screed rate)",
+      "name_zh": "垫高地面人工（面积垫高，非光滑批沙价）",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "2024 quotes used room lumps, not a psf: yard $210, Bedroom 3 $210, Master Bedroom $120. Do not convert these to a unit rate.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 C2 $210, C11 $210, C13 $120; same lumps kept in Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "construct-steps-level-up",
+      "category": "screeding",
+      "name": "Construct steps / level-up (e.g. 2-step dining raise with side stair)",
+      "name_zh": "砌筑台阶／垫高（例如饭厅两级抬高及侧面楼梯）",
+      "unit": "lot",
+      "rate": 1728,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Historical job lump for one dining-room 2-step level-up including a 2-side 2-step staircase. Not a general per-step rate.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 C3 $1,728; kept in Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "waterproof-wet-area",
+      "category": "waterproofing",
+      "name": "Apply waterproofing membrane (bathroom, kitchen, yard, balcony, garden)",
+      "name_zh": "涂防水层（浴室、厨房、院子、阳台、花园）",
+      "unit": "sqft",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "PLACEHOLDER unit rate. Only room lumps exist from the 2024 Changi quotes: dining garden + kitchen + yard + balcony $1,000; master bath $375; common bath $300; studio bath $300; studio kitchen $100. No psf was stated. App must not invent a psf by dividing these lumps.",
+      "alternatives": [
+        {
+          "rate": 1000,
+          "unit": "lot",
+          "detail": "Dining garden, kitchen, yard and balcony (Q6 C9 / Q10 B9)."
+        },
+        {
+          "rate": 375,
+          "unit": "lot",
+          "detail": "Master bathroom (Q6 C18 / Q10 B21)."
+        },
+        {
+          "rate": 300,
+          "unit": "lot",
+          "detail": "Common bathroom or studio bath."
+        },
+        {
+          "rate": 100,
+          "unit": "lot",
+          "detail": "Studio kitchen (Q10 B31)."
+        }
+      ],
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Room lumps."
+        },
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Same bath lumps; studio kitchen $100 added."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "construct-shower-drop",
+      "category": "waterproofing",
+      "name": "Construct drop at shower",
+      "name_zh": "砌筑淋浴区降板",
+      "unit": "lot",
+      "rate": 100,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Master, common and studio showers each $100; repeated in Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "construct-entrance-drop",
+      "category": "waterproofing",
+      "name": "Construct drop at bathroom entrance",
+      "name_zh": "砌筑浴室门口降板",
+      "unit": "lot",
+      "rate": 100,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Common bathroom entrance drop $100; kept in Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "masonry-new-solid-wall",
+      "category": "masonry",
+      "name": "Construct new solid wall (labour, up to 11 ft, inclusive of boxing vertical piping where specified)",
+      "name_zh": "砌筑新实心墙（人工，高度最高 11 尺，指定时含封包立管）",
+      "unit": "linear_ft",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "PLACEHOLDER. Q6/Q10 billed a large job lump ($18,187.50 then $17,937.50) for ‘new solid walls marked in blue, inclusive to box up vertical piping (up to 11ft height)’. A later chat measured 143.5 ft of that scope, but Simon never published a per-foot selling rate. Do not adopt a derived $/ft as a default.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 C10 $18,187.50."
+        },
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q10 B10 $17,937.50."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "masonry-wc-hung-wall",
+      "category": "masonry",
+      "name": "Construct WC wall-hung wall (3 ft)",
+      "name_zh": "砌筑马桶挂墙式墙（3 尺）",
+      "unit": "lot",
+      "rate": 300,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Master and studio each $300; kept in Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "masonry-shower-enclosure-2ft",
+      "category": "masonry",
+      "name": "Construct 2 ft wall as shower enclosure, inclusive of material",
+      "name_zh": "砌筑 2 尺高淋浴围墙（含材料）",
+      "unit": "lot",
+      "rate": 240,
+      "status": "rated",
+      "labour_or_material": "labour_and_material",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q10 B23 / B29 / B39: $240 each."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "masonry-box-up-piping",
+      "category": "masonry",
+      "name": "Construct box-up wall for water piping",
+      "name_zh": "砌筑水管包封墙",
+      "unit": "lot",
+      "rate": 450,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 C30 $450; kept in Q10 B37."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "masonry-low-wall-garden",
+      "category": "masonry",
+      "name": "Construct 11 ft low walls for garden area (plaster finish)",
+      "name_zh": "砌筑花园 11 尺矮墙（批灰饰面）",
+      "unit": "lot",
+      "rate": 880,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Historical job lump, not a per-foot rate.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 C4 $880; kept in Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "masonry-window-low-wall",
+      "category": "masonry",
+      "name": "Construct low wall for window installation, inclusive of material",
+      "name_zh": "砌筑安装窗户用矮墙（含材料）",
+      "unit": "lot",
+      "rate": 1020,
+      "status": "rated",
+      "labour_or_material": "labour_and_material",
+      "notes": "Q10: ‘Construct 17ft low wall for window installation, inclusive of material’ $1,020. Do not treat as a general $/ft unless Simon confirms.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q10 B15 $1,020."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "masonry-ac-upstand",
+      "category": "masonry",
+      "name": "Additional 2 ft wall for AC (on top of existing half-height wall), inclusive of material",
+      "name_zh": "加高 2 尺冷气墙（接在现有半高墙上，含材料）",
+      "unit": "lot",
+      "rate": 180,
+      "status": "rated",
+      "labour_or_material": "labour_and_material",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q10 B11 $180."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "masonry-flush-half-height",
+      "category": "masonry",
+      "name": "Flush thickness of existing half-height wall for window installation, inclusive of material",
+      "name_zh": "加厚现有半高墙使其齐平，以便安装窗户（含材料）",
+      "unit": "lot",
+      "rate": 80,
+      "status": "rated",
+      "labour_or_material": "labour_and_material",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q10 B12 $80."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "masonry-niche-full-height-wall",
+      "category": "masonry",
+      "name": "Build another wall to create a niche — full-height wall",
+      "name_zh": "加砌一道墙以做壁龛——整高墙",
+      "unit": "linear_ft",
+      "rate": 100,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Simon used ‘pfr’ (per foot run). Alternative pricing: $60 per niche if not building a new full-height wall.",
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-08-29 13:54 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon: ‘If have to build another wall to create the niche, $100/pfr for full height wall, $60 per niche.’"
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "masonry-niche-each",
+      "category": "masonry",
+      "name": "Create a niche (without a new full-height wall)",
+      "name_zh": "制作壁龛（不另加整高墙）",
+      "unit": "lot",
+      "rate": 60,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-08-29 13:54 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "$60 per niche."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "notes": "",
+      "alternatives": []
+    },
+    {
+      "id": "masonry-tiled-ledge",
+      "category": "masonry",
+      "name": "Tiled ledge (about 40 mm thick if using tile)",
+      "name_zh": "贴砖台面（用瓷砖约厚 40 mm）",
+      "unit": "linear_ft",
+      "rate": 20,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Depends on tile size. Simon: if using tile, about 40mm thick, $20/pfr.",
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-08-29 13:54 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "$20/pfr."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "masonry-calcium-silicate",
+      "category": "masonry",
+      "name": "Calcium silicate board wall",
+      "name_zh": "硅酸钙板墙",
+      "unit": "sqft",
+      "rate": null,
+      "rate_min": 5.5,
+      "rate_max": 8.5,
+      "status": "rated",
+      "labour_or_material": "labour_and_material",
+      "notes": "One side $5.50/psf; two sides $8.50/psf. Simon later billed three bathroom screen walls at 2 × 9 ft × $8.50 × 3 = $459 as a package.",
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-11-30 04:03 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Simon: ‘calcium silicate is $5.5/psf for one side, two side $8.5/psf’."
+        }
+      ],
+      "currency": "SGD",
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": [],
+      "choices": [
+        {
+          "id": "one-side",
+          "label": "One side",
+          "rate": 5.5,
+          "unit": "sqft",
+          "note": "Simon, 30 Nov 2024: $5.50/psf for one side."
+        },
+        {
+          "id": "two-sides",
+          "label": "Two sides",
+          "rate": 8.5,
+          "unit": "sqft",
+          "note": "Simon, 30 Nov 2024: $8.50/psf for two sides."
+        }
+      ]
+    },
+    {
+      "id": "masonry-plaster-walls",
+      "category": "masonry",
+      "name": "Plaster cement walls",
+      "name_zh": "水泥批荡墙面",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Only lumps: plaster cement walls at dining $500 (Q6 C6); plaster balcony ceiling $60 on invoice SB20261113. No psf.",
+      "alternatives": [
+        {
+          "rate": 500,
+          "unit": "lot",
+          "detail": "Q6 C6 plaster cement walls at dining $500."
+        },
+        {
+          "rate": 60,
+          "unit": "lot",
+          "detail": "SB20261113, 21 Nov 2026: plaster balcony ceiling $60."
+        }
+      ],
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Dining plaster $500."
+        },
+        {
+          "agent_or_file": "Momo Interior invoice template and example SB20261113, filed 1 Dec 2026 (box: /workspace/momo-invoices/Momo_Interior_Invoice_Template.xlsx)",
+          "when": "2026-11-21",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Balcony ceiling $60."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": []
+    },
+    {
+      "id": "masonry-patching",
+      "category": "masonry",
+      "name": "Patch damaged wall / ceiling / beam / column resulted from wall demolition",
+      "name_zh": "修补因拆墙而受损的墙面／天花／横梁／柱子",
+      "unit": "lot",
+      "rate": 1280,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Historical whole-job lump on the Changi quotes. Ceiling holes from hacking were excluded (to be patched by painter / false-ceiling sub-contractor). No psf.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Q6 C32 $1,280; kept in Q10 B40."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "masonry-rubbish-chute",
+      "category": "masonry",
+      "name": "Install new rubbish chute / raise partial wall to move rubbish chute",
+      "name_zh": "安装新垃圾槽／加高部分墙以移动垃圾槽",
+      "unit": "lot",
+      "rate": 80,
+      "status": "rated",
+      "labour_or_material": "labour",
+      "notes": "Q6 had both ‘remove partial wall to move rubbish chute higher’ $80 (demolition) and ‘install new rubbish chute’ $80 (masonry).",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "A2 $80 and C1 $80; C1 kept in Q10."
+        }
+      ],
+      "currency": "SGD",
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "partition-rockwool-wall",
+      "category": "masonry",
+      "name": "Install partition walls with rockwool (40 kg/m³ as quoted, or as specified)",
+      "name_zh": "安装隔墙并填岩棉（按报价 40 kg/m³，或按指定规格）",
+      "unit": "sqft",
+      "status": "placeholder",
+      "labour_or_material": "labour_and_material",
+      "notes": "Listed as KIV (no price) on Q6–Q10. No unit rate for building the partition itself.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Section D / later C: KIV."
+        },
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Still KIV."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "rockwool-wrap",
+      "category": "masonry",
+      "name": "Rockwool wrap (80 mm thickness) around piping / boxed areas",
+      "name_zh": "水管／包封位置岩棉包裹（厚 80 mm）",
+      "unit": "sqft",
+      "rate": null,
+      "rate_min": 1.8,
+      "rate_max": 2.6,
+      "status": "rated",
+      "labour_or_material": "material",
+      "notes": "Simon, 29 Nov 2024: $1.8 / $2.2 / $2.6 per psf at 80 mm thickness, corresponding to 60 / 80 / 100 kg/m³ density. He also gave a worked example: ~300 mm diameter pipe wrapped one round ≈ $7.8/ft before the L-box (using the mid rate). Thicker wraps add accordingly.",
+      "alternatives": [
+        {
+          "rate": 1.8,
+          "unit": "sqft",
+          "detail": "60 kg/m³, 80 mm thick."
+        },
+        {
+          "rate": 2.2,
+          "unit": "sqft",
+          "detail": "80 kg/m³, 80 mm thick."
+        },
+        {
+          "rate": 2.6,
+          "unit": "sqft",
+          "detail": "100 kg/m³, 80 mm thick."
+        }
+      ],
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-11-29 01:17 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Density options and $/psf; worked pipe example $7.8/ft at 01:23 SGT."
+        }
+      ],
+      "currency": "SGD",
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "choices": [
+        {
+          "id": "60kg",
+          "label": "60 kg/m³",
+          "rate": 1.8,
+          "unit": "sqft",
+          "note": "80 mm thick."
+        },
+        {
+          "id": "80kg",
+          "label": "80 kg/m³",
+          "rate": 2.2,
+          "unit": "sqft",
+          "note": "80 mm thick."
+        },
+        {
+          "id": "100kg",
+          "label": "100 kg/m³",
+          "rate": 2.6,
+          "unit": "sqft",
+          "note": "80 mm thick."
+        }
+      ]
+    },
+    {
+      "id": "material-cement-tilefix-render",
+      "category": "materials",
+      "name": "Supply cement strengthener, tile fix, wall render etc. (based on 50 mm inclusive of floor finishes, up to 11 ft wall height)",
+      "name_zh": "供应水泥加强剂、瓷砖胶、墙面批荡等（以 50 mm 厚含地面饰面计，墙高最高 11 尺）",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "material",
+      "notes": "PLACEHOLDER as a reusable rate. Job lumps only: Q6 $11,139.80; Q10 25 Oct $12,382.40 (a 29 Nov Q10 revision shows $12,287.57 in related analysis). Remarks: does not include material for any other space, haulage, cutting fee for other sizes/shapes, or book-match designs. Natural stone will vary in grain and shade.",
+      "sources": [
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q6, 13 Aug 2024, 390A Changi Rd (box: /workspace/changi-dispute/txt/00000013-Quotation 6 (with rebate to ID).txt)",
+          "when": "2024-08-13",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "B1 $11,139.80."
+        },
+        {
+          "agent_or_file": "Momo quotation SB/O/HJH0629 Q10, 25 Oct 2024 (box: /workspace/changi-dispute/txt/00002809-Quotation 10 (with rebate to ID).txt)",
+          "when": "2024-10-25",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "A1 $12,382.40."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "paint-work",
+      "category": "other",
+      "name": "Painting",
+      "name_zh": "油漆工程",
+      "unit": "sqft",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "Appears in Project Desk job sequences (e.g. Brother Bong) but no rate was recorded there or elsewhere searched.",
+      "sources": [
+        {
+          "agent_or_file": "Project Desk (be63bb2e-3eeb-4237-bcb0-067a1be7426b)",
+          "when": "2026-09-28",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Sequence includes painting; budget fields were blank."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "carpentry-new",
+      "category": "other",
+      "name": "New carpentry (install, not dismantle)",
+      "name_zh": "新做木工（安装，非拆除）",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "No install rate found. Only dismantle rates exist.",
+      "sources": [],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "false-ceiling-new",
+      "category": "other",
+      "name": "New false ceiling (install, not dismantle)",
+      "name_zh": "新做假天花（安装，非拆除）",
+      "unit": "sqft",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "No install rate found in the three agents or in the 2024 masonry quotes (ceiling work was excluded / later invoiced separately and rejected on that job). Do not use the rejected SB/O/HJH1148 figure as a rate.",
+      "sources": [],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "electrical",
+      "category": "other",
+      "name": "Electrical works",
+      "name_zh": "电器工程",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "In Project Desk sequences only; no rates.",
+      "sources": [
+        {
+          "agent_or_file": "Project Desk (be63bb2e-3eeb-4237-bcb0-067a1be7426b)",
+          "when": "2026-09-28",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Sequence item, no costing."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "plumbing",
+      "category": "other",
+      "name": "Plumbing works",
+      "name_zh": "水喉工程",
+      "unit": "lot",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "In Project Desk sequences only; no rates.",
+      "sources": [
+        {
+          "agent_or_file": "Project Desk (be63bb2e-3eeb-4237-bcb0-067a1be7426b)",
+          "when": "2026-09-28",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Sequence item, no costing."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "door-frame-install",
+      "category": "other",
+      "name": "Install door frames (new)",
+      "name_zh": "安装新门框",
+      "unit": "set",
+      "status": "placeholder",
+      "labour_or_material": "labour",
+      "notes": "A 1 Dec 2026 test invoice (SB20261214, placeholder site ‘321 Grage Garden’) had a lump ‘installing door frames $560’ with no quantity or unit rate. Treat as test data, not a standard rate.",
+      "sources": [
+        {
+          "agent_or_file": "Momo Interior Account Manager (df792a76-2884-4e1c-82c0-06a4d1c08800)",
+          "when": "2026-12-01",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Test invoice labour lumps: hacking wall $800, laying tiles $5,000, door frames $560. Not used as rates."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    },
+    {
+      "id": "microcement",
+      "category": "other",
+      "name": "Microcement (decorative coating)",
+      "name_zh": "微水泥（装饰涂层）",
+      "unit": "sqft",
+      "status": "placeholder",
+      "labour_or_material": "labour_and_material",
+      "notes": "Simon said on 7 Oct 2024 that cost is not so stable yet and depends on spend; quality varies by vendor; screed should set about a month before coating. No $ rate was given.",
+      "sources": [
+        {
+          "agent_or_file": "Momo WhatsApp on the 390A Changi job (box: /workspace/changi-dispute/chat.txt)",
+          "when": "2024-10-07 23:55 SGT",
+          "when_zone": "Asia/Singapore (SGT, UTC+8)",
+          "detail": "Cost not stable; process notes only."
+        }
+      ],
+      "currency": "SGD",
+      "rate": null,
+      "rate_min": null,
+      "rate_max": null,
+      "minimum_charge": null,
+      "add_ons": [],
+      "inclusive_of": [],
+      "alternatives": []
+    }
+  ],
+  "questions_for_simon": [
+    "Which letterhead address should the quote PDF use: the Dec 2026 invoice address at 1014 Geylang East Ave 3 #06-210, Singapore 389729; the registered office at 159 Still Road, Singapore 423994; or the 2024 quotation footer at 6 Jalan Ampas, The Viridian, Singapore 329507?",
+    "Is Momo Interior GST-registered? The Dec 2026 invoice template prints Tax as ‘No Tax’ and sets TOTAL SGD equal to the subtotal, but the Aug 2024 quote had a tile-supply line ‘$4.36/psf after GST’. Should new quotes stay exclusive of GST / No Tax?",
+    "Which progress-payment schedule is the default? Q6 (full demolition + tiling, 13 Aug 2024) used 30% on demolition start, 30% on tiling start, 20% at 50% tiling, 15% at 90% tiling, 5% on completion (before the next sub-contractor). Q7–Q10 (masonry/tiling only) used 50% on material order and wall construction start, 25% on tiling start, 20% at 70% tiling, 5% on completion. Invoices use a due date of invoice date + 14 days, with no progress split.",
+    "Is the 3.4% ‘rebate to ID’ standard on every quote, only when an interior designer is involved, or never unless you type it? Who receives it — the client or the designer? (One Oct 2024 revision used 3.9% instead.)",
+    "What quotation numbering should the app use: the 2024 style SB/O/HJH####, or the 2026 invoice style SB + year + serial (e.g. SB20261113)?",
+    "Full-height wall hacking: on 3 Oct 2026 the first example priced an L7ft kitchen wall at $140 (implies $20/ft if divided). Later that night a priced list was about $40/ft. Which is the standard rate, and what wall height does it assume?",
+    "Is $180 the standing rate for a main entrance door + frame, versus $80 for an internal or bathroom door + frame?",
+    "Wardrobe dismantle: use $25/sqft, $200–250/lot, or another rule?",
+    "False-ceiling dismantle: use about $1/sqft, or a room lump (the first example was $450 for the master, with living ceiling inclusive)?",
+    "Kitchen-cabinet dismantle: $400/lot, or cabinet free and only the concrete support at $250–400?",
+    "Sanitary-fittings dismantle: $80/lot, or $200 for both baths as a package?",
+    "Debris and haulage default: free (cleared 2–3 times, lift accessible, tiles up to 1200×600 or 900×900) as in the Oct 2026 hacking quotes, or charged as in the Aug 2024 walk-up quote ($1,200 lift-level haulage, $2,100 ground-to-2nd-floor, $1,680 debris)? When does the no-lift surcharge apply?",
+    "Are the 7 Oct 2024 tiling labour rates still current in Dec 2026: $4/psf for 600×600, $5/psf for 1200×600, $5.5/psf for 900×900? What rate should be used for other sizes such as 300×600?",
+    "Waterproofing membrane: please give a standard rate (per sqft and/or per typical bathroom). Only room lumps from 2024 were found.",
+    "New solid-wall construction: please give a standard unit rate (for example per linear foot at a stated height and finish). Only job lumps were found.",
+    "Are there minimum charges per trade, per visit, or per room?",
+    "Is there a standard markup on materials or on subcontractors? None was found.",
+    "Tile supply: usually client-supplied / pass-through, or priced by Momo? Do not use the 2024 $4.36/psf after GST figure as a default.",
+    "How should cement strengthener, tile fix and wall render be priced on a new job (per sqft, or a percentage of labour)?",
+    "Should painting, new carpentry, new false ceiling, electrical, plumbing and new door-frame install be in this calculator? No rates were found for them.",
+    "Include microcement as a placeholder only? On 7 Oct 2024 you said the cost was not stable.",
+    "Is the quotation still valid for 30 days, and still subject to on-site conditions and measurements?",
+    "Confirm the PDF should follow the 2024 multi-page quotation layout (section letters, E.&O.E., customer signature, payment terms and client notes) but use the 2026 black-and-white invoice branding (logo, current address) and must not print any phone number.",
+    "Confirm payment details to print: cheques payable to MOMO INTERIOR; UOB Current A/C ; PayNow UEN 53416306L; bank transfer only to UEN 53416306L; Momo is not responsible if payment is in cash or made to others."
+  ]
+}
