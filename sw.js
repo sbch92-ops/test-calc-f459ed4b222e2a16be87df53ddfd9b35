@@ -1,4 +1,4 @@
-const CACHE = "momo-calc-test-v2";
+const CACHE = "momo-calc-test-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

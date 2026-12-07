@@ -145,7 +145,7 @@ function readHash() {
       state.invoiceStage = Number.isInteger(stage) && stage >= 0 ? stage : 0;
     } else state.route = "builder";
   } else {
-    state.route = "materials";
+    state.route = "quotes";
   }
 }
 
